@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Artefactos de build y cachés de Angular
+dist/
+.angular/
+*.tsbuildinfo
+
+# Base de datos local (se genera con npm run seed)
+packages/api/resttek.db
+*.db-shm
+*.db-wal
+
+# Entorno y logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Ficheros del entorno del curso / OpenCode
+,opencode/
