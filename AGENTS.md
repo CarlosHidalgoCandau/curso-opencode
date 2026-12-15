@@ -8,7 +8,7 @@ Plataforma de gestión de restaurantes y **base práctica de un curso de desarro
 - Orden: `npm run seed` → `npm run dev:api` (:3000) → `npm run dev:admin` (:4200) / `dev:empleados` (:4201) / `dev:clientes` (:4202). El seed usa `INSERT OR IGNORE` y es idempotente.
 - `npm test` = solo Vitest de la API. Un test suelto: `npm run test -w @resttek/api -- src/services/dish.service.test.ts`. Watch: `npm run test:watch -w @resttek/api`.
 - Build por app: `npm run build -w @resttek/web-admin` (y equivalentes); salida en `dist/<app>/browser/`.
-- **No hay** scripts de lint, typecheck, CI ni pre-commit. Prettier solo en `web-clientes` (`.prettierrc`); el `package-lock.json` anidado de `web-clientes` no manda, el autoritativo es el de la raíz.
+- **No hay** scripts de lint, typecheck, CI ni pre-commit. Prettier es común a todo el repo (`.prettierrc` en la raíz: `singleQuote` y `semi: false`; `npm run format` / `format:check`); el `package-lock.json` anidado de `web-clientes` no manda, el autoritativo es el de la raíz.
 - `GET /health` **no** lleva el prefijo `/api/v1`. En los datos de prueba la contraseña de cada usuario es su email (ej. `admin@resttek.com`).
 
 ## Límites y cableado

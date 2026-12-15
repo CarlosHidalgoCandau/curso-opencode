@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Artefactos de build y cachés de Angular
+dist/
+.angular/
+*.tsbuildinfo
+
+# Base de datos local (se genera con npm run seed)
+packages/api/resttek.db
+*.db-shm
+*.db-wal
+
+# Lockfiles (los gestiona npm)
+package-lock.json
+
+# Vídeos del curso
+*.webm

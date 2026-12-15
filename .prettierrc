@@ -1,6 +1,8 @@
 {
-  "printWidth": 100,
+  "semi": false,
   "singleQuote": true,
+  "semi": true,
+  "printWidth": 100,
   "overrides": [
     {
       "files": "*.html",
