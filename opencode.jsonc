@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+        }
+      },
+      "slack": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-slack"
+        ],
+        "environment": {
+          "SLACK_BOT_TOKEN": "{file:~/.config/opencode/secrets/slack_bot_token}",
+          "SLACK_TEAM_ID": "{file:~/.config/opencode/secrets/slack_team_id}"
+        }
+      }
+    }
+  }
+}
