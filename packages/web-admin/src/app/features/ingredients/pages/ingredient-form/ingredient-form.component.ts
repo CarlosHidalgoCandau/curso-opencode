@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core'
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core'
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { FormsModule } from '@angular/forms'
 import { ActivatedRoute, Router, RouterLink } from '@angular/router'
 import { LucideAngularModule } from 'lucide-angular'
@@ -19,6 +20,7 @@ export class IngredientFormComponent implements OnInit {
   private readonly service = inject(IngredientService)
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router)
+  private readonly destroyRef = inject(DestroyRef)
 
   isEditing = false
   ingredientId: string | null = null
@@ -43,14 +45,22 @@ export class IngredientFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.restaurantId = this.route.parent?.snapshot.params['restaurantId'] ?? ''
     const id = this.route.snapshot.paramMap.get('id')
-
-    if (id && this.restaurantId) {
+    if (id) {
       this.isEditing = true
       this.ingredientId = id
-      this.loadIngredient()
     }
+
+    this.route.parent?.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        const restaurantId = params.get('restaurantId') ?? ''
+        if (!restaurantId) return
+        this.restaurantId = restaurantId
+        if (this.isEditing && this.ingredientId) {
+          this.loadIngredient()
+        }
+      })
   }
 
   private async loadIngredient(): Promise<void> {
