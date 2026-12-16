@@ -17,6 +17,12 @@ import { Restaurant } from '../../core/models/restaurant.model'
         <div>
           <a routerLink="/restaurants" class="back-link">← Volver a restaurantes</a>
           <h1>{{ restaurant()?.name || 'Cargando...' }}</h1>
+          @if (cartStore.tableId()) {
+            <p class="selected-table">
+              Mesa seleccionada
+              <a [routerLink]="['/restaurants', restaurantId, 'tables']">Cambiar mesa</a>
+            </p>
+          }
         </div>
       </div>
 
@@ -93,6 +99,14 @@ import { Restaurant } from '../../core/models/restaurant.model'
       color: var(--text-muted);
       margin-bottom: 8px;
       display: inline-block;
+    }
+    .selected-table {
+      font-size: 13px;
+      color: var(--green-light);
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     .menu-layout {
       display: grid;
@@ -214,6 +228,7 @@ export class RestaurantMenuComponent implements OnInit {
   readonly cartStore = inject(CartStore)
 
   readonly restaurant = signal<Restaurant | null>(null)
+  readonly restaurantId = this.route.snapshot.paramMap.get('id')!
   readonly dishes = signal<Dish[]>([])
   readonly loading = signal(true)
   readonly error = signal<string | null>(null)
