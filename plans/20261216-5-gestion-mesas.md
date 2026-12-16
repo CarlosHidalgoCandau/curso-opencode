@@ -128,7 +128,7 @@ Pedido: `POST /api/v1/orders` acepta `tableId: string | null` como hasta ahora; 
 - [x] Registrar en `packages/web-clientes/src/app/app.routes.ts` la ruta `restaurants/:id/tables` (antes de `restaurants/:id`) apuntando a `TableSelectionComponent` y cambiar en `features/restaurants/restaurant-list.component.ts` el enlace de cada tarjeta a `/restaurants/:id/tables`; añadir a `app.config.ts` los iconos nuevos de Lucide si el componente los usa. `[~5 min]`
 - [x] Actualizar `packages/web-clientes/src/app/core/services/order.service.ts` para que `createOrder()` acepte el `tableId` seleccionado (pasándolo en el body en vez de `null`) y `features/cart/cart.component.ts` para enviar `cartStore.tableId()`; si no hay `tableId`, redirigir a la pantalla de selección de mesa del restaurante del carrito. `[~5 min]`
 - [x] Mostrar en `features/menu/restaurant-menu.component.ts` la mesa seleccionada si existe (indicador y enlace para cambiarla volviendo a `/restaurants/:id/tables`) y mantener el flujo de añadir platos sin cambios. `[~5 min]`
-- [ ] Verificación de `web-clientes`: `npm run build -w @resttek/web-clientes` `[~5 min]`
+- [x] Verificación de `web-clientes`: `npm run build -w @resttek/web-clientes` `[~5 min]`
 
 ### Integración
 
