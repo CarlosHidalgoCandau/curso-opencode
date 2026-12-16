@@ -121,7 +121,7 @@ Pedido: `POST /api/v1/orders` acepta `tableId: string | null` como hasta ahora; 
 
 ### web-clientes
 
-- [ ] Crear `packages/web-clientes/src/app/core/models/table.model.ts` con `RestaurantTable` (`id`, `restaurantId`, `number`, `description`, `capacity`, `status` y fechas) y `TableStatus = 'libre' | 'ocupada' | 'reservada'`. `[~3 min]`
+- [x] Crear `packages/web-clientes/src/app/core/models/table.model.ts` con `RestaurantTable` (`id`, `restaurantId`, `number`, `description`, `capacity`, `status` y fechas) y `TableStatus = 'libre' | 'ocupada' | 'reservada'`. `[~3 min]`
 - [ ] Crear `packages/web-clientes/src/app/core/services/table.service.ts` inyectando `HttpClient` y `API_URL`, con `getAvailable(restaurantId, people)` (`GET /public/restaurants/:restaurantId/tables?people=`) y `occupy(restaurantId, tableId)` (`POST /restaurants/:restaurantId/tables/:id/occupy`). `[~5 min]`
 - [ ] Ampliar `packages/web-clientes/src/app/core/store/cart.store.ts` con `tableId` (signal de solo lectura `tableId`, método `setTableId(id)` y `selectedTableId` en el resultado de `createOrder`), limpiando `tableId` en `clear()` y cuando cambia de restaurante al añadir un plato. `[~5 min]`
 - [ ] Crear `packages/web-clientes/src/app/features/tables/table-selection.component.ts` con dos pasos: formulario de número de personas (entero ≥ 1) que carga mesas libres mediante `TableService.getAvailable`, y listado de mesas disponibles (número, descripción y capacidad) con selección y botón «Continuar»; al continuar llama a `occupy()`, guarda la mesa en `CartStore.setTableId()` y navega a `/restaurants/:id`. Mostrar errores con `.alert-error` y el caso de mesas no disponibles con mensaje claro y opción de volver a buscar. `[~10 min]`
