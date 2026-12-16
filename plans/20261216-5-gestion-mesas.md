@@ -116,7 +116,7 @@ Pedido: `POST /api/v1/orders` acepta `tableId: string | null` como hasta ahora; 
 - [x] Crear `packages/api/src/routes/table.routes.ts` (`Router({ mergeParams: true })`, cableado DI en el fichero y middlewares `authenticate`/`authorize` según contrato) y `packages/api/src/routes/table.public.routes.ts` (solo `GET /`), y montarlos en `packages/api/src/app.ts` bajo `/api/v1/restaurants/:restaurantId/tables` y `/api/v1/public/restaurants/:restaurantId/tables`. `[~8 min]`
 - [x] Añadir `ensureTable()` idempotente en `packages/api/src/scripts/seed.ts` y sembrar mesas variadas (libres, ocupada y reservada, con capacidades distintas) en `rest-1` y `rest-2`; asociar el pedido de ejemplo de `rest-1` a una mesa sembrada de esa lista. `[~8 min]`
 - [x] Crear `packages/api/src/services/table.service.test.ts` cubriendo validaciones de creación, número duplicado, actualización/borrado inexistente, cambio de estado válido/inválido, `occupy` sobre mesa libre y sobre mesa no libre, filtrado por capacidad y `people` inválido. `[~10 min]`
-- [ ] Crear `packages/api/src/repositories/table.repository.test.ts` contra SQLite `:memory:` cubriendo guardar/leer/actualizar/borrar, filtrado por restaurante y estado/capacidad, y unicidad `(restaurant_id, number)`. `[~8 min]`
+- [x] Crear `packages/api/src/repositories/table.repository.test.ts` contra SQLite `:memory:` cubriendo guardar/leer/actualizar/borrar, filtrado por restaurante y estado/capacidad, y unicidad `(restaurant_id, number)`. `[~8 min]`
 - [ ] Verificación de `api`: `npm test` `[~5 min]`
 
 ### web-clientes
