@@ -106,7 +106,7 @@ Pedido: `POST /api/v1/orders` acepta `tableId: string | null` como hasta ahora; 
 
 ### api
 
-- [ ] Añadir en `packages/api/src/config/database.ts` la tabla `restaurant_tables` (`id TEXT PRIMARY KEY`, `restaurant_id TEXT NOT NULL` FK a `restaurants(id)`, `number INTEGER NOT NULL`, `description TEXT`, `capacity INTEGER NOT NULL`, `status TEXT NOT NULL DEFAULT 'libre'`, `created_at`, `updated_at`, `UNIQUE(restaurant_id, number)`). `[~8 min]`
+- [x] Añadir en `packages/api/src/config/database.ts` la tabla `restaurant_tables` (`id TEXT PRIMARY KEY`, `restaurant_id TEXT NOT NULL` FK a `restaurants(id)`, `number INTEGER NOT NULL`, `description TEXT`, `capacity INTEGER NOT NULL`, `status TEXT NOT NULL DEFAULT 'libre'`, `created_at`, `updated_at`, `UNIQUE(restaurant_id, number)`). `[~8 min]`
 - [x] Crear `packages/api/src/models/table.model.ts` con `TableStatusType`, `VALID_TABLE_STATUSES`, `RestaurantTable` y `normalizeTableStatus()`. `[~5 min]`
 - [x] Añadir en `packages/api/src/errors/DomainErrors.ts` los errores `TableNotFoundError`, `TableNumberRequiredError`, `DuplicatedTableNumberError`, `InvalidTableCapacityError`, `InvalidTableStatusError`, `InvalidPeopleCountError` y `TableNotAvailableError`; incluir `TableNotFoundError` en `NOT_FOUND_ERRORS` de `packages/api/src/contexts/shared/infrastructure/http/errorHandler.ts`. `[~5 min]`
 - [ ] Crear `packages/api/src/repositories/table.repository.ts` con la interfaz `TableRepository` (`findById`, `findByRestaurantId`, `findByRestaurantIdAndNumber`, `findAvailableByRestaurant(restaurantId, people?)`, `save`, `delete`) y `SqliteTableRepository` con alias `snake_case → camelCase` en SQL y `mapToTable()`. `[~10 min]`
