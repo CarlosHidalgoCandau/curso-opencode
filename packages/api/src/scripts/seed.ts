@@ -43,6 +43,22 @@ const ensureDishIngredient = async (dishId: string, ingredientId: string, quanti
     )
 }
 
+const ensureTable = async (restaurantId: string, number: number, description: string, capacity: number, status: string): Promise<string> => {
+    const existing = await dbConfig.get<{ id: string }>(
+        'SELECT id FROM restaurant_tables WHERE restaurant_id = ? AND number = ?',
+        [restaurantId, number]
+    )
+    if (existing) return existing.id
+
+    const id = randomUUID()
+    await dbConfig.run(
+        `INSERT INTO restaurant_tables (id, restaurant_id, number, description, capacity, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [id, restaurantId, number, description, capacity, status, now, now]
+    )
+    return id
+}
+
 const seed = async () => {
     try {
         await dbConfig.initialize()
@@ -110,6 +126,18 @@ const seed = async () => {
 
         console.log('Restaurants created.')
 
+        await ensureTable('rest-1', 1, 'Ventana', 2, 'libre')
+        await ensureTable('rest-1', 2, 'Salón', 4, 'libre')
+        await ensureTable('rest-1', 3, 'Terraza', 6, 'libre')
+        await ensureTable('rest-1', 4, 'Terraza', 4, 'reservada')
+        const sampleTableId = await ensureTable('rest-1', 5, 'Salón', 4, 'ocupada')
+
+        await ensureTable('rest-2', 1, 'Barra', 2, 'libre')
+        await ensureTable('rest-2', 2, 'Salón', 4, 'libre')
+        await ensureTable('rest-2', 3, 'Terraza', 6, 'reservada')
+
+        console.log('Tables created.')
+
         const ingredientsRest1 = {
             tomate: await ensureIngredient('rest-1', 'Tomate', 'kg', 10),
             queso: await ensureIngredient('rest-1', 'Queso mozzarella', 'kg', 10),
@@ -157,7 +185,7 @@ const seed = async () => {
         await dbConfig.run(`
             INSERT OR IGNORE INTO orders (id, restaurant_id, table_id, client_id, created_at)
             VALUES (?, ?, ?, ?, ?)
-        `, [sampleOrderId, 'rest-1', '5', null, now])
+        `, [sampleOrderId, 'rest-1', sampleTableId, null, now])
 
         let orderItemSeq = 0
         const insertOrderItem = async (dishId: string, quantity: number, notes: string | null, status: string): Promise<void> => {
