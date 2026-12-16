@@ -2,6 +2,7 @@
   "name": "@resttek/web-clientes",
   "version": "0.0.0",
   "scripts": {
+    "lint": "eslint .",
     "ng": "ng",
     "start": "ng serve --proxy-config proxy.conf.json",
     "build": "ng build",

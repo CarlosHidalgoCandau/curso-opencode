@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router'
-import { authGuard, LoginComponent } from '@resttek/web-shared'
+import { authGuard } from '@resttek/web-shared'
 
 export const routes: Routes = [
   {

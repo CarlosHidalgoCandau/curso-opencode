@@ -13,9 +13,14 @@
     "test": "npm run test -w @resttek/api",
     "seed": "npm run seed -w @resttek/api",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
   },
   "devDependencies": {
-    "prettier": "^3.8.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.8.1",
+    "typescript-eslint": "^8.76.0"
   }
 }

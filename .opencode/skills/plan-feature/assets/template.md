@@ -40,14 +40,31 @@ plantilla: .opencode/skills/plan-feature/assets/template.md
 
 ## Tareas
 
-<!-- Cada checkbox debe poder completarse en 5-10 min, en orden de ejecución y con verbo en imperativo. -->
+<!--
+Agrupa por aplicación si el plan toca más de una (`api`, `web-admin`, `web-empleados`, `web-clientes`, `web-shared`).
+Cada grupo debe poder implementarse en un worktree distinto y en paralelo: sin dependencias cruzadas salvo el bloque «Contratos compartidos».
+Cada checkbox debe poder completarse en 5-10 min, en orden de ejecución y con verbo en imperativo.
+Si el plan afecta a una sola aplicación, deja una única sección con la lista plana y elimina las demás.
+-->
 
-- [ ] {{TAREA_1}} `[~{{N}} min]`
-- [ ] {{TAREA_2}} `[~{{N}} min]`
-- [ ] {{TAREA_3}} `[~{{N}} min]`
-- [ ] {{TAREA_4}} `[~{{N}} min]`
-- [ ] {{TAREA_5}} `[~{{N}} min]`
-- [ ] Verificación: `npm test` {{Y_COMANDO_ADICIONAL_SI_APLICA}} `[~{{N}} min]`
+### Contratos compartidos (solo si hay dependencias entre aplicaciones; elimina esta sección si no las hay)
+
+- [ ] {{TAREA_DE_CONTRATO_O_TIPO_COMPARTIDO}} `[~{{N}} min]`
+
+### api
+
+- [ ] {{TAREA_API_1}} `[~{{N}} min]`
+- [ ] {{TAREA_API_2}} `[~{{N}} min]`
+- [ ] Verificación de `api`: `npm test` `[~{{N}} min]`
+
+### web-admin
+
+- [ ] {{TAREA_WEB_ADMIN_1}} `[~{{N}} min]`
+- [ ] Verificación de `web-admin`: `npm run build -w @resttek/web-admin` `[~{{N}} min]`
+
+### Integración
+
+- [ ] Verificación global: `npm test` {{Y_BUILDS_DE_LAS_APPS_AFECTADAS}} `[~{{N}} min]`
 
 ## Criterios de aceptación
 

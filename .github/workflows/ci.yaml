@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+env:
+  # Versión v2 de opencode que se instala en el job de revisión.
+  # Fíjala aquí, o deja el job resolver la última release (ver paso "Instalar opencode v2").
+  OPENCODE_VERSION: "2.4.1"
+
+jobs:
+  build-test:
+    name: Tests, linters y builds de Angular
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests (@resttek/api)
+        run: npm test
+
+      - name: Linters (solo si el workspace tiene script "lint")
+        run: |
+          set -euo pipefail
+          for pkg in @resttek/api @resttek/web-admin @resttek/web-empleados @resttek/web-clientes @resttek/web-shared; do
+            echo "::group::lint $pkg"
+            npm run lint --if-present -w "$pkg"
+            echo "::endgroup::"
+          done
+
+      - name: Build @resttek/web-admin
+        run: npm run build -w @resttek/web-admin
+
+      - name: Build @resttek/web-empleados
+        run: npm run build -w @resttek/web-empleados
+
+      - name: Build @resttek/web-clientes
+        run: npm run build -w @resttek/web-clientes
+
+  review-documentacion:
+    name: Revisión de documentación con opencode
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      # Las free models requieren sesión en OpenCode; define este secret en el repo.
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generar diff de la PR
+        run: |
+          set -euo pipefail
+          git diff "origin/${{ github.base_ref }}...HEAD" > "$RUNNER_TEMP/pr.diff"
+          wc -l "$RUNNER_TEMP/pr.diff"
+
+      - name: Instalar opencode v2
+        run: |
+          set -euo pipefail
+          if [ -z "${OPENCODE_VERSION:-}" ]; then
+            OPENCODE_VERSION="$(curl -fsSL https://api.github.com/repos/anomalyco/opencode/releases/latest | jq -r '.tag_name' | sed 's/^v//')"
+          fi
+          mkdir -p "$RUNNER_TEMP/opencode"
+          curl -fsSL "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/opencode"
+          echo "$RUNNER_TEMP/opencode" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/opencode/opencode" --version
+
+      - name: Revisar cambios contra la documentación
+        run: |
+          set -euo pipefail
+          opencode run --model opencode/deepseek-v4.1-flash-free "
+            Estás en el CI de una pull request del monorepo Resttek. Tu tarea es SOLO de análisis: no modifiques ningún fichero del repositorio.
+            Contexto:
+            - El diff completo de la PR está en $RUNNER_TEMP/pr.diff (léelo).
+            - La documentación del proyecto está en la carpeta docs/ (arquitectura, dominio, diseños).
+            Instrucciones:
+            1. Lee el diff de la PR y la documentación relevante de docs/.
+            2. Compara los cambios de código con lo que indica la documentación: arquitectura (estilos transversales vs DDD/hexagonal, estructura de carpetas, convenciones como imports con sufijo .js, mergeParams en routers anidados, stores y consumo de servicios por app, estilos duplicados por app, esquema y limitaciones del seed, etc.).
+            3. Si encuentras algo de los cambios que contradiga o se desvíe de la documentación, escribe un informe en markdown en revision-opencode.md (en la raíz del repositorio) con: lista de problemas (fichero, zona afectada, qué dice la documentación, qué hace el código) y una sugerencia concreta por cada uno. Empieza el informe con el título '## Revisión de documentación'.
+            4. Si todo está en sintonía, NO crees el fichero revision-opencode.md.
+            5. Responde al final exactamente con REVISION_OK o REVISION_CON_OBSERVACIONES.
+          "
+
+      - name: Comentar en la PR si hay observaciones
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPORT="revision-opencode.md"
+          if [ -s "$REPORT" ]; then
+            gh pr comment "${{ github.event.pull_request.number }}" --body-file "$REPORT"
+            rm -f "$REPORT"
+          else
+            echo "Sin observaciones: no se publica comentario en la PR."
+          fi

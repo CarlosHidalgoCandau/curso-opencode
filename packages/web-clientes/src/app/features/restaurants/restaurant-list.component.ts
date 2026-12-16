@@ -114,7 +114,7 @@ export class RestaurantListComponent implements OnInit {
         this.restaurants.set(data)
         this.loading.set(false)
       },
-      error: (err) => {
+      error: () => {
         this.error.set('Error al cargar los restaurantes')
         this.loading.set(false)
       }

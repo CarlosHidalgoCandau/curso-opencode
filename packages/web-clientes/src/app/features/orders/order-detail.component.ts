@@ -3,7 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router'
 import { DecimalPipe, DatePipe, NgClass } from '@angular/common'
 import { LucideAngularModule } from 'lucide-angular'
 import { OrderService } from '../../core/services/order.service'
-import { Order, OrderItem } from '../../core/models/order.model'
+import { Order } from '../../core/models/order.model'
 
 @Component({
   selector: 'app-order-detail',

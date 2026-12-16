@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from '@resttek/web-shared';
 import { ShellComponent } from './core/layout/shell.component';
 import { authGuard } from '@resttek/web-shared';
 
