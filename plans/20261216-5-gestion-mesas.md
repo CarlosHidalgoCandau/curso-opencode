@@ -132,23 +132,23 @@ Pedido: `POST /api/v1/orders` acepta `tableId: string | null` como hasta ahora; 
 
 ### Integración
 
-- [ ] Verificación global: `npm test` y `npm run build -w @resttek/web-clientes` `[~5 min]`
-- [ ] Con el esquema cambiado, borrar `packages/api/resttek.db` y ejecutar `npm run seed`; comprobar que crea las mesas y se puede repetir sin errores ni duplicados. `[~5 min]`
-- [ ] Arrancar `npm run dev:api` y `npm run dev:clientes` y hacer el flujo manual completo con `cliente1@resttek.com`: elegir restaurante, indicar personas, ver solo mesas libres con capacidad suficiente, seleccionar una, continuar (la mesa pasa a `ocupada`), añadir plato, confirmar pedido y verificar en `GET /api/v1/orders/:id` que `tableId` es el de la mesa y en `GET /api/v1/orders/active?restaurantId=rest-1` que el pedido aparece con esa mesa. `[~10 min]`
+- [x] Verificación global: `npm test` y `npm run build -w @resttek/web-clientes` `[~5 min]`
+- [x] Con el esquema cambiado, borrar `packages/api/resttek.db` y ejecutar `npm run seed`; comprobar que crea las mesas y se puede repetir sin errores ni duplicados. `[~5 min]`
+- [x] Arrancar `npm run dev:api` y `npm run dev:clientes` y hacer el flujo manual completo con `cliente1@resttek.com`: elegir restaurante, indicar personas, ver solo mesas libres con capacidad suficiente, seleccionar una, continuar (la mesa pasa a `ocupada`), añadir plato, confirmar pedido y verificar en `GET /api/v1/orders/:id` que `tableId` es el de la mesa y en `GET /api/v1/orders/active?restaurantId=rest-1` que el pedido aparece con esa mesa. `[~10 min]`
 
 ## Criterios de aceptación
 
-- [ ] `POST /api/v1/restaurants/rest-1/tables` con token de `admin@resttek.com` crea una mesa y devuelve 201 con `{ id, restaurantId, number, description, capacity, status, createdAt, updatedAt }`; repetir `number` en el mismo restaurante devuelve 400 `DuplicatedTableNumberError`.
-- [ ] `POST`, `PUT`, `DELETE` de `/api/v1/restaurants/:restaurantId/tables` devuelven 403 con un token de rol `cliente` o `camarero`, y funcionan con `admin`; `GET` de la misma ruta devuelve 200 con roles `admin`, `manager`, `camarero` y `cocinero`.
-- [ ] `PUT` o `DELETE` sobre una mesa inexistente o de otro restaurante devuelve 404 `TableNotFoundError`; un estado fuera de `libre`, `ocupada`, `reservada` devuelve 400 `InvalidTableStatusError`.
-- [ ] `PATCH /api/v1/restaurants/rest-1/tables/:id/status` con token de `camarero1@resttek.com` cambia el estado y devuelve 200; con rol `cocinero` o `cliente` devuelve 403.
-- [ ] `GET /api/v1/public/restaurants/rest-1/tables?people=4` devuelve solo mesas con `status: "libre"` y `capacity >= 4`, ordenadas por capacidad y número ascendentes; `?people=0` o `?people=abc` devuelve 400 `InvalidPeopleCountError`.
-- [ ] `POST /api/v1/restaurants/rest-1/tables/:id/occupy` con token de `cliente1@resttek.com` sobre una mesa libre devuelve 200 con `status: "ocupada"`; repetirlo sobre una mesa ya ocupada devuelve 400 `TableNotAvailableError`.
-- [ ] Desde `web-clientes`, al pulsar un restaurante se abre la pantalla de selección de mesa; tras indicar personas y elegir una mesa libre válida, «Continuar» ocupa la mesa, navega a la carta y el pedido confirmado se guarda con ese `tableId` (comprobable en `GET /api/v1/orders/:id`).
-- [ ] Si la mesa deja de estar libre entre la consulta y «Continuar», la pantalla muestra el error y permite recargar mesas disponibles sin romper la navegación.
-- [ ] `npm run build -w @resttek/web-clientes` termina sin errores.
-- [ ] `npm run seed` tras borrar `packages/api/resttek.db` crea las mesas de prueba y puede ejecutarse dos veces seguidas sin duplicarlas.
-- [ ] `npm test` pasa sin regresiones.
+- [x] `POST /api/v1/restaurants/rest-1/tables` con token de `admin@resttek.com` crea una mesa y devuelve 201 con `{ id, restaurantId, number, description, capacity, status, createdAt, updatedAt }`; repetir `number` en el mismo restaurante devuelve 400 `DuplicatedTableNumberError`.
+- [x] `POST`, `PUT`, `DELETE` de `/api/v1/restaurants/:restaurantId/tables` devuelven 403 con un token de rol `cliente` o `camarero`, y funcionan con `admin`; `GET` de la misma ruta devuelve 200 con roles `admin`, `manager`, `camarero` y `cocinero`.
+- [x] `PUT` o `DELETE` sobre una mesa inexistente o de otro restaurante devuelve 404 `TableNotFoundError`; un estado fuera de `libre`, `ocupada`, `reservada` devuelve 400 `InvalidTableStatusError`.
+- [x] `PATCH /api/v1/restaurants/rest-1/tables/:id/status` con token de `camarero1@resttek.com` cambia el estado y devuelve 200; con rol `cocinero` o `cliente` devuelve 403.
+- [x] `GET /api/v1/public/restaurants/rest-1/tables?people=4` devuelve solo mesas con `status: "libre"` y `capacity >= 4`, ordenadas por capacidad y número ascendentes; `?people=0` o `?people=abc` devuelve 400 `InvalidPeopleCountError`.
+- [x] `POST /api/v1/restaurants/rest-1/tables/:id/occupy` con token de `cliente1@resttek.com` sobre una mesa libre devuelve 200 con `status: "ocupada"`; repetirlo sobre una mesa ya ocupada devuelve 400 `TableNotAvailableError`.
+- [x] Desde `web-clientes`, al pulsar un restaurante se abre la pantalla de selección de mesa; tras indicar personas y elegir una mesa libre válida, «Continuar» ocupa la mesa, navega a la carta y el pedido confirmado se guarda con ese `tableId` (comprobable en `GET /api/v1/orders/:id`).
+- [x] Si la mesa deja de estar libre entre la consulta y «Continuar», la pantalla muestra el error y permite recargar mesas disponibles sin romper la navegación.
+- [x] `npm run build -w @resttek/web-clientes` termina sin errores.
+- [x] `npm run seed` tras borrar `packages/api/resttek.db` crea las mesas de prueba y puede ejecutarse dos veces seguidas sin duplicarlas.
+- [x] `npm test` pasa sin regresiones.
 
 ## Decisiones y dudas abiertas
 
